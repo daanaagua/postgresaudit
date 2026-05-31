@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/daanaagua/postgresaudit/schemas/benchmark.schema.json",
+  "title": "PostgresAudit benchmark.json",
+  "type": "object",
+  "required": ["version", "created_at", "environment", "target_rows", "execution_boundary", "fixture_plan", "scripts", "run_policy", "metrics"],
+  "properties": {
+    "version": { "type": "string", "const": "sql-performance-validation-spec-v1" },
+    "created_at": { "type": "string" },
+    "environment": { "type": "string", "enum": ["sandbox", "staging", "production_readonly"] },
+    "target_rows": { "type": "number" },
+    "execution_boundary": {
+      "type": "object",
+      "required": ["web_executes_sql", "local_companion_plan_only"],
+      "properties": {
+        "web_executes_sql": { "type": "boolean", "const": false },
+        "local_companion_plan_only": { "type": "boolean", "const": true }
+      },
+      "additionalProperties": true
+    },
+    "fixture_plan": { "type": "object" },
+    "scripts": { "type": "object" },
+    "run_policy": { "type": "object" },
+    "metrics": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}
+

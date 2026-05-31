@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/daanaagua/postgresaudit/schemas/explain.schema.json",
+  "title": "PostgresAudit explain.json",
+  "type": "object",
+  "required": ["meta", "query_sha256", "safety", "content", "plan_rows"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["command", "generated_at", "collector_version", "source"],
+      "properties": {
+        "command": { "type": "string", "const": "explain" },
+        "generated_at": { "type": "string" },
+        "collector_version": { "type": "string" },
+        "source": { "type": "string", "const": "postgresaudit-cli" }
+      },
+      "additionalProperties": true
+    },
+    "query_sha256": { "type": "string" },
+    "safety": {
+      "type": "object",
+      "required": ["analyze", "read_only", "upload_content_path"],
+      "properties": {
+        "analyze": { "type": "boolean" },
+        "read_only": { "type": "boolean" },
+        "upload_content_path": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "content": {},
+    "plan_rows": { "type": "array" }
+  },
+  "additionalProperties": true
+}
+

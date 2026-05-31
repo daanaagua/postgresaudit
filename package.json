@@ -1,0 +1,57 @@
+{
+  "name": "postgresaudit",
+  "version": "0.1.0",
+  "description": "Read-only PostgreSQL evidence collector and local review toolkit for Database Optimization Tool.",
+  "type": "module",
+  "private": false,
+  "bin": {
+    "postgresaudit": "./bin/postgresaudit.mjs"
+  },
+  "scripts": {
+    "smoke": "node bin/postgresaudit.mjs --help",
+    "test": "node --import tsx --test tests/**/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run smoke && npm run typecheck && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin/",
+    "docs/",
+    "examples/",
+    "schemas/",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CONTRIBUTING.md"
+  ],
+  "keywords": [
+    "postgres",
+    "postgresql",
+    "database",
+    "performance",
+    "audit",
+    "explain",
+    "pg-stat-statements"
+  ],
+  "homepage": "https://databaseoptimizationtool.com/docs/local-companion",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daanaagua/postgresaudit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/daanaagua/postgresaudit/issues"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "pg": "^8.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@types/pg": "^8.15.5",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3"
+  }
+}
+

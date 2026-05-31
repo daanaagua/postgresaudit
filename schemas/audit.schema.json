@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/daanaagua/postgresaudit/schemas/audit.schema.json",
+  "title": "PostgresAudit audit.json",
+  "type": "object",
+  "required": ["meta", "database", "tables", "indexes", "queries", "findings"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "collector_version", "source"],
+      "properties": {
+        "generated_at": { "type": "string" },
+        "collector_version": { "type": "string" },
+        "source": { "type": "string", "const": "postgresaudit-cli" }
+      },
+      "additionalProperties": true
+    },
+    "database": {
+      "type": "object",
+      "required": ["version"],
+      "properties": {
+        "version": { "type": "string" },
+        "database_name": { "type": "string" },
+        "database_size_bytes": { "type": "number" },
+        "stats": { "type": "object" },
+        "settings": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "tables": { "type": "array", "items": { "type": "object" } },
+    "indexes": { "type": "array", "items": { "type": "object" } },
+    "queries": { "type": "array", "items": { "type": "object" } },
+    "findings": { "type": "array", "items": { "type": "object" } },
+    "catalog": {
+      "type": "object",
+      "properties": {
+        "columns": { "type": "array" },
+        "constraints": { "type": "array" },
+        "foreign_keys": { "type": "array" },
+        "relation_stats": { "type": "array" },
+        "index_definitions": { "type": "array" },
+        "column_statistics": { "type": "array" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
+

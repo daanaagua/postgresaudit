@@ -1,0 +1,51 @@
+{
+  "version": "sql-performance-validation-spec-v1",
+  "created_at": "2026-05-31T00:00:00.000Z",
+  "environment": "sandbox",
+  "target_rows": 1000000,
+  "inputs": {
+    "schema_file": "schema.sql",
+    "original_query_file": "before.sql",
+    "optimized_query_file": "after.sql",
+    "schema_sha256": "synthetic-schema-hash",
+    "original_query_sha256": "synthetic-before-hash",
+    "optimized_query_sha256": "synthetic-after-hash"
+  },
+  "execution_boundary": {
+    "web_executes_sql": false,
+    "local_companion_plan_only": true,
+    "database_connection_required_for_this_command": false,
+    "allowed_execution_environments": ["sandbox", "staging"]
+  },
+  "fixture_plan": {
+    "tables": [
+      {
+        "name": "orders",
+        "target_rows": 1000000,
+        "columns": [
+          { "name": "id", "type": "bigint", "role": "sequential_id" },
+          { "name": "customer_id", "type": "bigint", "role": "dimension_reference" },
+          { "name": "created_at", "type": "timestamptz", "role": "time_series" }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "schema_import": "psql \"$BENCHMARK_DATABASE_URL\" --set ON_ERROR_STOP=1 --file schema.sql",
+    "data_generation": "-- generated fixture SQL for sandbox review",
+    "before_query": "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) -- original query",
+    "after_query": "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) -- optimized query",
+    "artifact_output": "postgresaudit-sql-benchmark-artifact.json"
+  },
+  "run_policy": {
+    "warmup_runs": 2,
+    "measured_runs": 5,
+    "statement_timeout": "30s"
+  },
+  "metrics": ["planning_time_ms", "execution_time_ms", "shared_hit_blocks", "shared_read_blocks"],
+  "artifact_contract": {
+    "version": "sql-performance-validation-artifact-v1",
+    "required_sections": ["before", "after", "summary", "environment", "redaction"]
+  }
+}
+

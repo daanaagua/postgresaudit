@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "command": "explain",
+    "generated_at": "2026-05-31T00:00:00.000Z",
+    "collector_version": "0.1.0",
+    "source": "postgresaudit-cli"
+  },
+  "query_sha256": "synthetic-query-hash",
+  "safety": {
+    "analyze": false,
+    "read_only": true,
+    "upload_content_path": "content"
+  },
+  "content": [
+    {
+      "Plan": {
+        "Node Type": "Limit",
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Relation Name": "orders",
+            "Index Name": "orders_customer_id_created_at_idx"
+          }
+        ]
+      }
+    }
+  ],
+  "plan_rows": [
+    {
+      "QUERY PLAN": [
+        {
+          "Plan": {
+            "Node Type": "Limit"
+          }
+        }
+      ]
+    }
+  ]
+}
+
